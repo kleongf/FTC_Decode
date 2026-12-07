@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.DrivetrainConstants;
 import io.github.kleongf.cubelib.field.Alliance;
-import org.firstinspires.ftc.teamcode.lib.controllers.WeightedSetpointPIDController;
+import io.github.kleongf.cubelib.controllers.PIDController;
 import io.github.kleongf.cubelib.robot.Subsystem;
 import org.firstinspires.ftc.teamcode.lib.zones.DriveGuide;
 import org.firstinspires.ftc.teamcode.lib.zones.GuideTargets;
@@ -30,16 +30,19 @@ public class Drivetrain implements Subsystem {
     // "stick forward" corresponds to a different fixed field angle per alliance.
     private final double allianceHeadingOffset;
 
-    private final WeightedSetpointPIDController xController;
-    private final WeightedSetpointPIDController yController;
-    private final WeightedSetpointPIDController headingController;
+    private final PIDController xController;
+    private final PIDController yController;
+    private final PIDController headingController;
 
     public Drivetrain(HardwareMap hardwareMap, Alliance alliance) {
         follower = Constants.createFollower(hardwareMap);
         allianceHeadingOffset = alliance == Alliance.BLUE ? Math.PI : 0;
-        xController = new WeightedSetpointPIDController(DrivetrainConstants.xP, DrivetrainConstants.xI, DrivetrainConstants.xD);
-        yController = new WeightedSetpointPIDController(DrivetrainConstants.yP, DrivetrainConstants.yI, DrivetrainConstants.yD);
-        headingController = new WeightedSetpointPIDController(DrivetrainConstants.headingP, DrivetrainConstants.headingI, DrivetrainConstants.headingD);
+        xController = new PIDController(DrivetrainConstants.xP, DrivetrainConstants.xI, DrivetrainConstants.xD);
+        yController = new PIDController(DrivetrainConstants.yP, DrivetrainConstants.yI, DrivetrainConstants.yD);
+        headingController = new PIDController(DrivetrainConstants.headingP, DrivetrainConstants.headingI, DrivetrainConstants.headingD);
+        xController.setWeights(1, 0);
+        yController.setWeights(1, 0);
+        headingController.setWeights(1, 0);
     }
 
     @Override

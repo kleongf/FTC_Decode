@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.NectarShooterConstants;
-import org.firstinspires.ftc.teamcode.lib.controllers.PIDFController;
+import io.github.kleongf.cubelib.controllers.PIDController;
 import io.github.kleongf.cubelib.robot.Subsystem;
 import org.firstinspires.ftc.teamcode.util.MathUtil;
 
@@ -15,7 +15,7 @@ public class NectarShooter implements Subsystem {
     private final Servo pitchServo;
     private final Servo latchServo;
     private final Servo turretServo;
-    private final PIDFController speedController;
+    private final PIDController speedController;
     private double wantedSpeed;
     private double wantedHoodPos;
     private double wantedTurretAngle;
@@ -30,7 +30,7 @@ public class NectarShooter implements Subsystem {
         latchServo = hardwareMap.get(Servo.class, NectarShooterConstants.LATCH_SERVO_NAME);
         turretServo = hardwareMap.get(Servo.class, NectarShooterConstants.TURRET_SERVO_NAME);
 
-        speedController = new PIDFController(NectarShooterConstants.kP, 0, 0, 0);
+        speedController = new PIDController(NectarShooterConstants.kP, 0, 0);
     }
     private double calculateWantedTurretPos(double wantedAngle) {
         double t = MathUtil.inverseLerp(-Math.PI, Math.PI, MathUtil.angleModulusSigned(wantedAngle));
