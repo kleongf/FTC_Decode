@@ -6,9 +6,9 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.IntakeConstants;
-import org.firstinspires.ftc.teamcode.lib.robot.Subsystem;
+import io.github.kleongf.cubelib.robot.Subsystem;
 
-public class Intake extends Subsystem {
+public class Intake implements Subsystem {
     private final DcMotorEx intakeMotor;
     public Intake(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotorEx.class, IntakeConstants.INTAKE_MOTOR_NAME);
@@ -20,7 +20,7 @@ public class Intake extends Subsystem {
     @Override
     public void start() {
         intakeMotor.setPower(IntakeConstants.INTAKE_ON_SPEED);
-        super.start();
+        Subsystem.super.start();
     }
 
     public void intakeOn() {

@@ -6,9 +6,9 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.TransferConstants;
-import org.firstinspires.ftc.teamcode.lib.robot.Subsystem;
+import io.github.kleongf.cubelib.robot.Subsystem;
 
-public class Transfer extends Subsystem {
+public class Transfer implements Subsystem {
     private final DcMotorEx transferMotor;
     public Transfer(HardwareMap hardwareMap) {
         transferMotor = hardwareMap.get(DcMotorEx.class, TransferConstants.TRANSFER_MOTOR_NAME);
@@ -20,7 +20,7 @@ public class Transfer extends Subsystem {
     @Override
     public void start() {
         transferMotor.setPower(TransferConstants.TRANSFER_ON_SPEED);
-        super.start();
+        Subsystem.super.start();
     }
 
     public void transferOn() {

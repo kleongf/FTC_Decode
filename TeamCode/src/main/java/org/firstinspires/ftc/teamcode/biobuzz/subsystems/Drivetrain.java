@@ -6,15 +6,15 @@ import com.pedropathing.math.MathFunctions;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.DrivetrainConstants;
-import org.firstinspires.ftc.teamcode.lib.Alliance;
+import io.github.kleongf.cubelib.field.Alliance;
 import org.firstinspires.ftc.teamcode.lib.controllers.WeightedSetpointPIDController;
-import org.firstinspires.ftc.teamcode.lib.robot.Subsystem;
+import io.github.kleongf.cubelib.robot.Subsystem;
 import org.firstinspires.ftc.teamcode.lib.zones.DriveGuide;
 import org.firstinspires.ftc.teamcode.lib.zones.GuideTargets;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.util.MathUtil;
 
-public class Drivetrain extends Subsystem {
+public class Drivetrain implements Subsystem {
     public final Follower follower;
 
     public double driveX, driveY, driveTurn;

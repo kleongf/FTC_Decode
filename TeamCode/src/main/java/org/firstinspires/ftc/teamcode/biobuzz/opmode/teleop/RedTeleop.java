@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.FieldConstants;
-import org.firstinspires.ftc.teamcode.lib.Alliance;
+import io.github.kleongf.cubelib.field.Alliance;
 
 @Config
 @TeleOp(name="Red Teleop COMP", group="!")

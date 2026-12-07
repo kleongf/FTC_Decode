@@ -4,15 +4,13 @@ import org.firstinspires.ftc.teamcode.biobuzz.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.biobuzz.subsystems.NectarShooter;
 import org.firstinspires.ftc.teamcode.biobuzz.subsystems.PollenShooter;
 import org.firstinspires.ftc.teamcode.biobuzz.subsystems.Transfer;
-import org.firstinspires.ftc.teamcode.lib.fsm.State;
-import org.firstinspires.ftc.teamcode.lib.fsm.StateMachine;
-import org.firstinspires.ftc.teamcode.lib.robot.Command;
-
-import java.util.Arrays;
+import io.github.kleongf.cubelib.fsm.State;
+import io.github.kleongf.cubelib.fsm.StateMachine;
+import io.github.kleongf.cubelib.robot.Command;
 
 public class ShootCommand extends Command {
     public ShootCommand(Transfer transfer, NectarShooter nectarShooter, PollenShooter pollenShooter) {
-        super(Arrays.asList(transfer, nectarShooter, pollenShooter), new StateMachine(
+        super(new StateMachine(
                 new State()
                         .onEnter(transfer::transferOn)
                         .maxTime(300),
@@ -29,6 +27,6 @@ public class ShootCommand extends Command {
                             transfer.transferOff();
                         })
                         .maxTime(300)
-        ));
+        ), transfer, nectarShooter, pollenShooter);
     }
 }

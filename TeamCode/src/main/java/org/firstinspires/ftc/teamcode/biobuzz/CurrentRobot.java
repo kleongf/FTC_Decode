@@ -7,8 +7,8 @@ import org.firstinspires.ftc.teamcode.biobuzz.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.biobuzz.subsystems.NectarShooter;
 import org.firstinspires.ftc.teamcode.biobuzz.subsystems.PollenShooter;
 import org.firstinspires.ftc.teamcode.biobuzz.subsystems.Transfer;
-import org.firstinspires.ftc.teamcode.lib.Alliance;
-import org.firstinspires.ftc.teamcode.lib.robot.Robot;
+import io.github.kleongf.cubelib.field.Alliance;
+import io.github.kleongf.cubelib.robot.Robot;
 
 public class CurrentRobot extends Robot {
     public final Drivetrain drivetrain;
@@ -23,6 +23,7 @@ public class CurrentRobot extends Robot {
         transfer = new Transfer(hardwareMap);
         pollenShooter = new PollenShooter(hardwareMap);
         nectarShooter = new NectarShooter(hardwareMap);
+        register(drivetrain, intake, transfer, pollenShooter, nectarShooter);
     }
 
     @Override

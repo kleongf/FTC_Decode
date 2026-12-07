@@ -1,18 +1,16 @@
 package org.firstinspires.ftc.teamcode.biobuzz.commands;
 
 import org.firstinspires.ftc.teamcode.biobuzz.subsystems.Intake;
-import org.firstinspires.ftc.teamcode.lib.fsm.State;
-import org.firstinspires.ftc.teamcode.lib.fsm.StateMachine;
-import org.firstinspires.ftc.teamcode.lib.robot.Command;
-
-import java.util.Collections;
+import io.github.kleongf.cubelib.fsm.State;
+import io.github.kleongf.cubelib.fsm.StateMachine;
+import io.github.kleongf.cubelib.robot.Command;
 
 public class IntakeCommand extends Command {
     public IntakeCommand(Intake intake) {
-        super(Collections.singletonList(intake), new StateMachine(
+        super(new StateMachine(
                 new State()
                         .onEnter(intake::intakeOn)
                         .maxTime(100)
-        ));
+        ), intake);
     }
 }

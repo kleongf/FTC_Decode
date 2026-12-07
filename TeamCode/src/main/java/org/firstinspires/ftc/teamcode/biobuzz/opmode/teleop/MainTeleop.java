@@ -13,8 +13,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.constants.FieldConstants;
 import org.firstinspires.ftc.teamcode.biobuzz.constants.NectarShooterConstants;
 import org.firstinspires.ftc.teamcode.biobuzz.constants.PollenShooterConstants;
 import org.firstinspires.ftc.teamcode.biobuzz.constants.ShootingConstants;
-import org.firstinspires.ftc.teamcode.lib.Alliance;
-import org.firstinspires.ftc.teamcode.lib.robot.CommandScheduler;
+import io.github.kleongf.cubelib.field.Alliance;
 import org.firstinspires.ftc.teamcode.lib.zones.IouZoneGuide;
 import org.firstinspires.ftc.teamcode.util.SOTMUtil;
 
@@ -55,7 +54,7 @@ public class MainTeleop {
         Vector currentVelocity = robot.drivetrain.follower.getVelocity();
         // 3 buttons
         if (gamepad1.xWasPressed()) {
-            CommandScheduler.getInstance().schedule(
+            robot.schedule(
                     new ShootCommand(robot.transfer, robot.nectarShooter, robot.pollenShooter));
         }
 

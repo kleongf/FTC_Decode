@@ -15,12 +15,11 @@ import org.firstinspires.ftc.teamcode.biobuzz.constants.FieldConstants;
 import org.firstinspires.ftc.teamcode.biobuzz.constants.NectarShooterConstants;
 import org.firstinspires.ftc.teamcode.biobuzz.constants.PollenShooterConstants;
 import org.firstinspires.ftc.teamcode.biobuzz.constants.ShootingConstants;
-import org.firstinspires.ftc.teamcode.lib.Alliance;
-import org.firstinspires.ftc.teamcode.lib.fsm.State;
-import org.firstinspires.ftc.teamcode.lib.fsm.StateMachine;
-import org.firstinspires.ftc.teamcode.lib.fsm.Transition;
-import org.firstinspires.ftc.teamcode.lib.robot.Command;
-import org.firstinspires.ftc.teamcode.lib.robot.CommandScheduler;
+import io.github.kleongf.cubelib.field.Alliance;
+import io.github.kleongf.cubelib.fsm.State;
+import io.github.kleongf.cubelib.fsm.StateMachine;
+import io.github.kleongf.cubelib.fsm.Transition;
+import io.github.kleongf.cubelib.robot.Command;
 import org.firstinspires.ftc.teamcode.util.SOTMUtil;
 
 @Autonomous(name = "Red Close 2 Tip", group = "!")
@@ -84,7 +83,7 @@ public class ExampleAuto extends OpMode {
                 new State()
                         .onEnter(() -> {
                             shootCommand = new ShootCommand(robot.transfer, robot.nectarShooter, robot.pollenShooter);
-                            CommandScheduler.getInstance().schedule(shootCommand);
+                            robot.schedule(shootCommand);
                         })
                         .transition(new Transition(() -> shootCommand.isFinished())),
                 new State()
@@ -98,7 +97,7 @@ public class ExampleAuto extends OpMode {
                 new State()
                         .onEnter(() -> {
                             shootCommand = new ShootCommand(robot.transfer, robot.nectarShooter, robot.pollenShooter);
-                            CommandScheduler.getInstance().schedule(shootCommand);
+                            robot.schedule(shootCommand);
                         })
                         .transition(new Transition(() -> shootCommand.isFinished())),
                 new State()
@@ -112,7 +111,7 @@ public class ExampleAuto extends OpMode {
                 new State()
                         .onEnter(() -> {
                             shootCommand = new ShootCommand(robot.transfer, robot.nectarShooter, robot.pollenShooter);
-                            CommandScheduler.getInstance().schedule(shootCommand);
+                            robot.schedule(shootCommand);
                         })
                         .transition(new Transition(() -> shootCommand.isFinished())),
                 new State()

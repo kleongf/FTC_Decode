@@ -7,10 +7,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.NectarShooterConstants;
 import org.firstinspires.ftc.teamcode.lib.controllers.PIDFController;
-import org.firstinspires.ftc.teamcode.lib.robot.Subsystem;
+import io.github.kleongf.cubelib.robot.Subsystem;
 import org.firstinspires.ftc.teamcode.util.MathUtil;
 
-public class NectarShooter extends Subsystem {
+public class NectarShooter implements Subsystem {
     private final DcMotorEx shooterMotor;
     private final Servo pitchServo;
     private final Servo latchServo;
@@ -40,7 +40,7 @@ public class NectarShooter extends Subsystem {
 
     @Override
     public void periodic() {
-        super.periodic();
+        Subsystem.super.periodic();
 
         currentSpeed = shooterMotor.getVelocity();
         double power = speedController.calculate(currentSpeed, wantedSpeed);
