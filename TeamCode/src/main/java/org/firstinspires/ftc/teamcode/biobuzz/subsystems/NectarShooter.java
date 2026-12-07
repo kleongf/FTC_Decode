@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.biobuzz.constants.NectarShooterConstants;
 import io.github.kleongf.cubelib.controllers.PIDController;
 import io.github.kleongf.cubelib.robot.Subsystem;
-import org.firstinspires.ftc.teamcode.util.MathUtil;
+import io.github.kleongf.cubelib.math.MathUtil;
 
 public class NectarShooter implements Subsystem {
     private final DcMotorEx shooterMotor;

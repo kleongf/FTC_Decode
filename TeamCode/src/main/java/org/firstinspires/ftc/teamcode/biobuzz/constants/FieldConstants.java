@@ -4,7 +4,8 @@ import com.pedropathing.geometry.Pose;
 
 import org.firstinspires.ftc.teamcode.lib.zones.HeadingTarget;
 import org.firstinspires.ftc.teamcode.lib.zones.Zone;
-import org.firstinspires.ftc.teamcode.util.FlipUtil;
+
+import io.github.kleongf.cubelib.field.Flipper;
 
 import java.util.Arrays;
 import java.util.List;
@@ -20,7 +21,8 @@ public class FieldConstants {
     public static Pose BLUE_STANDARD_START_POSE = new Pose(0, 0, 0);
     public static Pose RED_STANDARD_START_POSE = new Pose(0, 0, 0);
     public static Pose RED_SHOOT_POSE = new Pose(FIELD_WIDTH * (5/12d), FIELD_WIDTH / 2 - DISTANCE_TO_CENTER);
-    public static Pose BLUE_SHOOT_POSE = FlipUtil.flip(RED_SHOOT_POSE);
+    private static final Flipper FLIPPER = Flipper.mirrorX(FIELD_WIDTH);
+    public static Pose BLUE_SHOOT_POSE = new Pose(FLIPPER.flipX(RED_SHOOT_POSE.getX()), FLIPPER.flipY(RED_SHOOT_POSE.getY()), RED_SHOOT_POSE.getHeading());
 
     public static Pose RED_CLOSE_START_POSE = new Pose(FIELD_WIDTH * (2/6d) + ROBOT_WIDTH / 2, ROBOT_LENGTH / 2, Math.toRadians(90));
     public static Pose RED_FAR_START_POSE = new Pose(FIELD_WIDTH * (2/6d) + ROBOT_WIDTH / 2, FIELD_WIDTH - ROBOT_LENGTH / 2, Math.toRadians(-90));

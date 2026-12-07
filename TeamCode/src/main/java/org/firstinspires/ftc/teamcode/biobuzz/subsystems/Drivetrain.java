@@ -12,7 +12,7 @@ import io.github.kleongf.cubelib.robot.Subsystem;
 import org.firstinspires.ftc.teamcode.lib.zones.DriveGuide;
 import org.firstinspires.ftc.teamcode.lib.zones.GuideTargets;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
-import org.firstinspires.ftc.teamcode.util.MathUtil;
+import io.github.kleongf.cubelib.math.MathUtil;
 
 public class Drivetrain implements Subsystem {
     public final Follower follower;

@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.biobuzz.constants;
 
-import org.firstinspires.ftc.teamcode.lib.math.LookupTable;
+import io.github.kleongf.cubelib.math.LookupTable;
 
 import java.util.function.Function;
 

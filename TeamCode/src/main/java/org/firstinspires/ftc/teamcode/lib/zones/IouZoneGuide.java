@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.lib.zones;
 
 import com.pedropathing.geometry.Pose;
 
-import org.firstinspires.ftc.teamcode.util.ZoneUtil;
+import io.github.kleongf.cubelib.math.Geometry;
 
 import java.util.List;
 import java.util.function.DoubleSupplier;
@@ -42,7 +42,7 @@ public class IouZoneGuide extends DriveGuide {
     }
 
     protected double iou(Pose pose, Zone zone) {
-        return ZoneUtil.iou(pose.getX(), pose.getY(), pose.getHeading(), robotWidth, robotLength,
+        return Geometry.iou(pose.getX(), pose.getY(), pose.getHeading(), robotWidth, robotLength,
                 zone.cx, zone.cy, zone.width, zone.height);
     }
 }

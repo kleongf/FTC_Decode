@@ -4,23 +4,6 @@ import com.pedropathing.geometry.Pose;
 import com.pedropathing.math.Vector;
 
 public class MathUtil {
-    // unit conversions
-    public static double radiansToDegrees(double radians) {
-        return Math.toDegrees(radians);
-    }
-    public static double degreesToRadians(double degrees) {
-        return Math.toRadians(degrees);
-    }
-    public static double inToMM(double in) {
-        return in * 25.4;
-    }
-    public static double inToM(double in) {
-        return inToMM(in) / 1000d;
-    }
-
-    public static double mmToIn(double mm) {
-        return mm / 25.4;
-    }
     // general math utilities
     public static double getSign(double get) {
         if (get == (double)0.0F) {
@@ -30,52 +13,8 @@ public class MathUtil {
         }
     }
 
-    public static double clamp(double num, double lower, double upper) {
-        if (num < lower) {
-            return lower;
-        } else {
-            return num > upper ? upper : num;
-        }
-    }
-
-    public static double lerp(double start, double end, double t) {
-        return start + (end - start) * MathUtil.clamp(t, 0, 1);
-    }
-
-    public static double inverseLerp(double start, double end, double val) {
-        double range = end - start;
-        if (range <= 0) {
-            return 0.0;
-        }
-
-        return val - start <= 0 ? 0 : (val-start) / range;
-    }
-
-    public static boolean epsilonEquals(double val, double expected, double epsilon) {
-        return Math.abs(val - expected) <= epsilon;
-    }
-
-    public static double inputModulus(double input, double minimumInput, double maximumInput) {
-        double modulus = maximumInput - minimumInput;
-        // Wrap input if it's above the maximum input
-        int numMax = (int) ((input - minimumInput) / modulus);
-        input -= numMax * modulus;
-
-        // Wrap input if it's below the minimum input
-        int numMin = (int) ((input - maximumInput) / modulus);
-        input -= numMin * modulus;
-
-        return input;
-    }
-
-    public static double angleModulus(double input) {
-        return inputModulus(input, 0, 2 * Math.PI);
-    }
-    public static double angleModulusSigned(double input) {
-        return inputModulus(input, -Math.PI, Math.PI);
-    }
     public static double getSmallestAngleDifference(double one, double two) {
-        return Math.min(angleModulus(one - two), angleModulus(two - one));
+        return Math.min(io.github.kleongf.cubelib.math.MathUtil.angleModulus(one - two), io.github.kleongf.cubelib.math.MathUtil.angleModulus(two - one));
     }
 
     // Pose and vector utilities
@@ -94,7 +33,7 @@ public class MathUtil {
     public static Pose rotatePose(Pose pose, double theta, boolean rotateHeading) {
         double x = pose.getX() * Math.cos(theta) - pose.getY() * Math.sin(theta);
         double y = pose.getX() * Math.sin(theta) + pose.getY() * Math.cos(theta);
-        double heading = rotateHeading ? angleModulus(pose.getHeading() + theta) : pose.getHeading();
+        double heading = rotateHeading ? io.github.kleongf.cubelib.math.MathUtil.angleModulus(pose.getHeading() + theta) : pose.getHeading();
         return new Pose(x, y, heading);
     }
 

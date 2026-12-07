@@ -4,7 +4,7 @@ import com.pedropathing.geometry.Pose;
 import com.pedropathing.math.Vector;
 
 import org.firstinspires.ftc.teamcode.biobuzz.constants.ShootingConstants;
-import org.firstinspires.ftc.teamcode.lib.math.LookupTable;
+import io.github.kleongf.cubelib.math.LookupTable;
 
 import java.util.function.Function;
 
